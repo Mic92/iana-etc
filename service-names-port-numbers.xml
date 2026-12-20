@@ -4,7 +4,7 @@
 <registry xmlns="http://www.iana.org/assignments" id="service-names-port-numbers">
   <title>Service Name and Transport Protocol Port Number Registry</title>
   <category>Service Names and Transport Protocol Port Numbers</category>
-  <updated>2026-11-30</updated>
+  <updated>2026-12-18</updated>
   <xref type="rfc" data="rfc6335"/>
   <expert>TCP/UDP: Joe Touch; Eliot Lear, Kumiko Ono, Wes Eddy, Brian Trammell, and Michael Scharf</expert>
   <expert>SCTP: Michael Tuexen</expert>
@@ -96209,6 +96209,16 @@ There is no possibility of name conflict because (by definition) GUIDs are globa
     <note>Defined TXT keys: None</note>
     <xref type="person" data="Andreas_Oman"/>
   </record>
+  <record date="2026-12-16">
+    <name>http-qsl</name>
+    <protocol>tcp</protocol>
+    <assignee>
+      <xref type="person" data="Space_AI_Inc."/>
+    </assignee>
+    <description>HTTP over QSL (Quantum Secure Layer)</description>
+    <note>Defined TXT keys: None</note>
+    <xref type="person" data="Diego_Favarolo"/>
+  </record>
   <record>
     <name>https</name>
     <protocol>tcp</protocol>
@@ -99144,6 +99154,28 @@ Profiling and performance analysis protocol for Shark 4.0 and BigTop.</note>
     <description>IEEE 488.2 (SCPI) Telnet</description>
     <note>Defined TXT keys: None</note>
     <xref type="person" data="Nick_Barendt_3"/>
+  </record>
+  <record date="2026-12-17">
+    <name>sdmlink</name>
+    <protocol>tcp</protocol>
+    <assignee>
+      <xref type="person" data="SDM_Lab"/>
+    </assignee>
+    <description>SDM-Link Isochronous PCM/DSD Audio</description>
+    <note>Defined TXT keys: proto, udp, mtu, features, dsd, pcm (<xref type="draft" data="draft-sholokhov-sdmlink-00" section="3.1"/>)</note>
+    <xref type="person" data="Kirill_Sholokhov"/>
+    <xref type="draft" data="draft-sholokhov-sdmlink-00"/>
+  </record>
+  <record date="2026-12-17">
+    <name>sdmlink</name>
+    <protocol>udp</protocol>
+    <assignee>
+      <xref type="person" data="SDM_Lab"/>
+    </assignee>
+    <description>SDM-Link Isochronous PCM/DSD Audio</description>
+    <note>Defined TXT keys: proto, udp, mtu, features, dsd, pcm (<xref type="draft" data="draft-sholokhov-sdmlink-00" section="3.1"/>)</note>
+    <xref type="person" data="Kirill_Sholokhov"/>
+    <xref type="draft" data="draft-sholokhov-sdmlink-00"/>
   </record>
   <record>
     <name>sdsharing</name>
@@ -107628,6 +107660,12 @@ implementations.  See <xref type="rfc" data="rfc3692"/> for details.</footnote>
       <uri>mailto:diego&amp;mellanox.com</uri>
       <updated>2014-10-17</updated>
     </person>
+    <person id="Diego_Favarolo">
+      <name>Diego Favarolo</name>
+      <org>Space AI, Inc.</org>
+      <uri>mailto:diego&amp;spaceai.com</uri>
+      <updated>2026-12-16</updated>
+    </person>
     <person id="Diego_Friedel">
       <name>Diego Friedel</name>
       <uri>mailto:d.friedel&amp;avm.de</uri>
@@ -109466,8 +109504,8 @@ implementations.  See <xref type="rfc" data="rfc3692"/> for details.</footnote>
     <person id="Gary_Atkinson">
       <name>Gary Atkinson</name>
       <org>Stinky Kitten Limited</org>
-      <uri>mailto:gary&amp;stinkykitten.com</uri>
-      <updated>2013-10-03</updated>
+      <uri>mailto:info&amp;stinkykitten.com</uri>
+      <updated>2026-12-18</updated>
     </person>
     <person id="Gary_Bartlett">
       <name>Gary Bartlett</name>
@@ -114593,6 +114631,12 @@ implementations.  See <xref type="rfc" data="rfc3692"/> for details.</footnote>
       <org>Argus-Spectr</org>
       <uri>mailto:k.marinushkin&amp;argus-spectr.ru</uri>
       <updated>2013-10-25</updated>
+    </person>
+    <person id="Kirill_Sholokhov">
+      <name>Kirill Sholokhov</name>
+      <org>SDM Lab</org>
+      <uri>mailto:kirill&amp;sdm-lab.org</uri>
+      <updated>2026-12-17</updated>
     </person>
     <person id="Kirk_Lougheed">
       <name>Kirk Lougheed</name>
@@ -122716,6 +122760,11 @@ implementations.  See <xref type="rfc" data="rfc3692"/> for details.</footnote>
       <uri>mailto:p.verbeek&amp;scottygroup.com</uri>
       <updated>2013-01-14</updated>
     </person>
+    <person id="SDM_Lab">
+      <org>SDM Lab</org>
+      <uri>mailto:dev&amp;sdm-lab.org</uri>
+      <updated>2026-12-17</updated>
+    </person>
     <person id="Sean_Adams">
       <name>Sean Adams</name>
       <uri>mailto:sean&amp;slimdevices.com</uri>
@@ -123429,6 +123478,11 @@ implementations.  See <xref type="rfc" data="rfc3692"/> for details.</footnote>
       <org>Oracle Corp</org>
       <uri>mailto:sowmini.varadhan&amp;oracle.com</uri>
       <updated>2015-04-30</updated>
+    </person>
+    <person id="Space_AI_Inc.">
+      <org>Space AI, Inc.</org>
+      <uri>mailto:diego&amp;spaceai.com</uri>
+      <updated>2026-12-16</updated>
     </person>
     <person id="Spectris_plc">
       <org>Spectris plc</org>
