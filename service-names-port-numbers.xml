@@ -4,7 +4,7 @@
 <registry xmlns="http://www.iana.org/assignments" id="service-names-port-numbers">
   <title>Service Name and Transport Protocol Port Number Registry</title>
   <category>Service Names and Transport Protocol Port Numbers</category>
-  <updated>2026-12-18</updated>
+  <updated>2026-12-24</updated>
   <xref type="rfc" data="rfc6335"/>
   <expert>TCP/UDP: Joe Touch; Eliot Lear, Kumiko Ono, Wes Eddy, Brian Trammell, and Michael Scharf</expert>
   <expert>SCTP: Michael Tuexen</expert>
@@ -12304,19 +12304,25 @@ common service discovery mechanisms.</note>
     <description>CAC App Service Protocol Encripted</description>
     <number>1131</number>
   </record>
-  <record date="2006-03">
+  <record date="2006-03" updated="2026-12-24">
     <name>kvm-via-ip</name>
     <protocol>tcp</protocol>
-    <xref type="person" data="Ian_Miller"/>
+    <assignee>
+    <xref type="person" data="Adder_Technology_Ltd"/>
+    </assignee>
     <description>KVM-via-IP Management Service</description>
     <number>1132</number>
+    <xref type="person" data="Mark_Kennedy"/>
   </record>
-  <record date="2006-03">
+  <record date="2006-03" updated="2026-12-24">
     <name>kvm-via-ip</name>
     <protocol>udp</protocol>
-    <xref type="person" data="Ian_Miller"/>
+    <assignee>
+    <xref type="person" data="Adder_Technology_Ltd"/>
+    </assignee>
     <description>KVM-via-IP Management Service</description>
     <number>1132</number>
+    <xref type="person" data="Mark_Kennedy"/>
   </record>
   <record date="2006-02" updated="2021-03-04">
     <name>dfn</name>
@@ -36871,21 +36877,21 @@ common service discovery mechanisms.</note>
     <description>RADIX</description>
     <number>2872</number>
   </record>
-  <record date="2021-11-12">
+  <record date="2021-11-12" updated="2026-12-24">
     <name>psrt</name>
     <protocol>tcp</protocol>
     <assignee>
-      <xref type="person" data="Altertech"/>
+      <xref type="person" data="Velor_Technologies"/>
     </assignee>
     <description>PubSub Realtime Telemetry Protocol</description>
     <number>2873</number>
     <xref type="person" data="Serhij_Symonenko"/>
   </record>
-  <record date="2021-11-12">
+  <record date="2021-11-12" updated="2026-12-24">
     <name>psrt</name>
     <protocol>udp</protocol>
     <assignee>
-      <xref type="person" data="Altertech"/>
+      <xref type="person" data="Velor_Technologies"/>
     </assignee>
     <description>PubSub Realtime Telemetry Protocol</description>
     <number>2873</number>
@@ -96784,6 +96790,28 @@ There is no possibility of name conflict because (by definition) GUIDs are globa
     </note>
     <xref type="person" data="Patrick_Stein"/>
   </record>
+  <record date="2026-12-24">
+    <name>jos</name>
+    <protocol>tcp</protocol>
+    <assignee>
+      <xref type="person" data="JOSFOX_SAS_de_CV"/>
+    </assignee>
+    <description>JOS Beacon discovery and authenticated capability rendezvous</description>
+    <note>Defined TXT keys: v (version), m (visibility mode p/u), n (base64url 16-octet nonce; private mode), 
+t (base64url 8 shuffled 16-octet recognition/padding slots; private mode)</note>
+    <xref type="person" data="Josué_Emmanuel_Gómez_Carrillo"/>
+  </record>
+  <record date="2026-12-24">
+    <name>jos</name>
+    <protocol>udp</protocol>
+    <assignee>
+      <xref type="person" data="JOSFOX_SAS_de_CV"/>
+    </assignee>
+    <description>JOS Beacon discovery and authenticated capability rendezvous</description>
+    <note>Defined TXT keys: v (version), m (visibility mode p/u), n (base64url 16-octet nonce; private mode), 
+t (base64url 8 shuffled 16-octet recognition/padding slots; private mode)</note>
+    <xref type="person" data="Josué_Emmanuel_Gómez_Carrillo"/>
+  </record>
   <record>
     <name>jtag</name>
     <description>Proprietary</description>
@@ -101462,6 +101490,11 @@ implementations.  See <xref type="rfc" data="rfc3692"/> for details.</footnote>
       <uri>mailto:adan.munoz&amp;bq.com</uri>
       <updated>2014-09-05</updated>
     </person>
+    <person id="Adder_Technology_Ltd">
+      <org>Adder Technology Ltd</org>
+      <uri>mailto:compliance&amp;adder.com</uri>
+      <updated>2026-12-24</updated>
+    </person>
     <person id="AddressBookServer">
       <org>AddressBookServer.com</org>
       <uri>mailto:iana&amp;addressbookserver.com</uri>
@@ -102120,11 +102153,6 @@ implementations.  See <xref type="rfc" data="rfc3692"/> for details.</footnote>
       <org>Altera Corporation</org>
       <uri>mailto:kok.kuan.chang&amp;altera.com</uri>
       <updated>2026-04-09</updated>
-    </person>
-    <person id="Altertech">
-      <org>Altertech</org>
-      <uri>mailto:pr&amp;altertech.com</uri>
-      <updated>2021-11-12</updated>
     </person>
     <person id="altmobile.ai">
       <org>altmobile.ai</org>
@@ -111172,11 +111200,6 @@ implementations.  See <xref type="rfc" data="rfc3692"/> for details.</footnote>
       <uri>mailto:ian.mcdowall&amp;symbian.com</uri>
       <updated>2003-11</updated>
     </person>
-    <person id="Ian_Miller">
-      <name>Ian Miller</name>
-      <uri>mailto:IANA-reg&amp;adder.com</uri>
-      <updated>2006-03</updated>
-    </person>
     <person id="Ian_Wilson">
       <name>Ian Wilson</name>
       <uri>mailto:hsrp-info&amp;cisco.com</uri>
@@ -113778,6 +113801,11 @@ implementations.  See <xref type="rfc" data="rfc3692"/> for details.</footnote>
       <name>Joseph Weihs</name>
       <uri>mailto:yossi&amp;bandwiz.com</uri>
     </person>
+    <person id="JOSFOX_SAS_de_CV">
+      <org>JOSFOX SAS de CV</org>
+      <uri>mailto:jos&amp;josfox.cloud</uri>
+      <updated>2026-12-24</updated>
+    </person>
     <person id="Joshua_Boelter">
       <name>Joshua Boelter </name>
       <org>Intel</org>
@@ -113809,6 +113837,12 @@ implementations.  See <xref type="rfc" data="rfc3692"/> for details.</footnote>
     <person id="Jost_Faganel">
       <name>Jost Faganel</name>
       <uri>mailto:jost.faganel&amp;hermes.si</uri>
+    </person>
+    <person id="Josué_Emmanuel_Gómez_Carrillo">
+      <name>Josué Emmanuel Gómez Carrillo</name>
+      <org>JOSFOX SAS de CV</org>
+      <uri>mailto:jos&amp;josfox.cloud</uri>
+      <updated>2026-12-24</updated>
     </person>
     <person id="Josyula_R_Rao">
       <name>Josyula R. Rao</name>
@@ -116004,6 +116038,11 @@ implementations.  See <xref type="rfc" data="rfc3692"/> for details.</footnote>
       <org>Nuance Communications, Inc.</org>
       <uri>mailto:Mark.Jackson&amp;nuance.com</uri>
       <updated>2011-10-27</updated>
+    </person>
+    <person id="Mark_Kennedy">
+      <name>Mark Kennedy</name>
+      <uri>mailto:mark.kennedy&amp;adder.com</uri>
+      <updated>2026-12-24</updated>
     </person>
     <person id="Mark_Killgore">
       <name>Mark Killgore</name>
@@ -122918,9 +122957,9 @@ implementations.  See <xref type="rfc" data="rfc3692"/> for details.</footnote>
     </person>
     <person id="Serhij_Symonenko">
       <name>Serhij Symonenko</name>
-      <org>Altertech</org>
-      <uri>mailto:div&amp;altertech.com</uri>
-      <updated>2021-11-12</updated>
+      <org>Velor Technologies</org>
+      <uri>mailto:s&amp;velortechnologies.com</uri>
+      <updated>2026-12-24</updated>
     </person>
     <person id="Serif_Europe_Ltd">
       <org>Serif (Europe) Ltd.</org>
@@ -126068,6 +126107,11 @@ implementations.  See <xref type="rfc" data="rfc3692"/> for details.</footnote>
       <org>VeloCloud Networks</org>
       <uri>mailto:ops&amp;velocloud.net</uri>
       <updated>2014-11-13</updated>
+    </person>
+    <person id="Velor_Technologies">
+      <org>Velor Technologies</org>
+      <uri>mailto:pr&amp;velortechnologies.com</uri>
+      <updated>2026-12-24</updated>
     </person>
     <person id="Venkat_Rangan">
       <name>Venkat Rangan</name>
