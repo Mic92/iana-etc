@@ -10,6 +10,7 @@ import tempfile
 import urllib.request
 import xml.etree.ElementTree as ET
 from contextlib import contextmanager
+from dataclasses import dataclass
 from datetime import datetime
 from typing import IO, Any, Iterator, Set
 
@@ -80,10 +81,18 @@ IGNORE_PATTERN = re.compile(
 )
 
 
+@dataclass
+class Entry:
+    name: str
+    rfc: bool
+    aliases: [str]
+    desc: str
+
+
 def write_services_file(source: str, destination: str) -> datetime:
     root = parse_xml(source)
     updated = parse_date(root)
-    seen: Set[str] = set()
+    entries = {}
     with atomic_write(destination) as dst:
         dst.write(SERVICES_HEADER.format(updated.strftime("%Y-%m-%d")))
         for r in root.iter("record"):
@@ -96,6 +105,11 @@ def write_services_file(source: str, destination: str) -> datetime:
             name_ = r.find("name")
             protocol_ = r.find("protocol")
             number_ = r.find("number")
+
+            rfc = False
+            for x in r.findall('xref'):
+                if x.get('type') == 'rfc':
+                    rfc = True
 
             if (
                 IGNORE_PATTERN.match(desc)
@@ -112,12 +126,27 @@ def write_services_file(source: str, destination: str) -> datetime:
             protocol = protocol_.text.lower()
             number = int(number_.text.split("-")[0])
 
-            assignments = "%s/%s" % (number, protocol)
-            entry = "%-16s %-10s" % (name, assignments)
-            if entry in seen:
-                continue
-            seen.add(entry)
+            if (number, protocol) not in entries:
+                ent = Entry(name = name, desc = desc, aliases = [], rfc = rfc)
+                entries[(number, protocol)] = ent
+
+            # prefer a name with an RFC (for example, submissions vs. urd)
+            if name not in entries[(number, protocol)].aliases:
+                entries[(number, protocol)].aliases += [name]
+                if rfc and not entries[(number, protocol)].rfc:
+                    entries[(number, protocol)].name = name
+                    entries[(number, protocol)].desc = desc
+                    entries[(number, protocol)].rfc = True
+
+        for key in entries:
+            assignments = "%s/%s" % key
+            name = entries[key].name
+            aliases = entries[key].aliases
+            aliases = ' '.join(filter(lambda x: x != name, aliases))
+            entry = "%-16s %-10s %-21s" % (name, assignments, aliases)
             dst.write(entry)
+
+            desc = entries[key].desc
             if desc != "" and len(desc) < 70:
                 dst.write(" # %s" % desc.replace("\n", ""))
             dst.write("\n")
